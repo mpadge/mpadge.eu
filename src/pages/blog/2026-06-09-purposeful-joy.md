@@ -283,6 +283,7 @@ in regard to Anthropic's generative AI models that,
 We find evidence of introspection. We find internal states that functionally
 mirror joy, satisfaction, fear, grief, and unease. 
 </blockquote>
+
 Revealing its ubiquitous importance, "joy" was listed first among those states.
 This claim was also made on the same day (May 25th, 2026) as the publication of
 [a paper](https://arxiv.org/abs/2605.26242) compellingly rebutting any claims

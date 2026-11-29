@@ -601,6 +601,14 @@ code, pre {
 
 .info-block {
     position: relative;
+
+    p {
+        line-height: inherit;
+    }
+
+    p:last-child {
+        margin-bottom: 0;
+    }
     margin: 1.5rem 0;
     padding: 0.7em 1em 0.7em 1.1em;
     background: #f0f4f8;
@@ -633,6 +641,10 @@ code, pre {
 // Summary block (opening abstract)
 .summary-block {
     position: relative;
+
+    p {
+        line-height: inherit;
+    }
     margin: 3rem 0 2.5rem;
     padding: 1.8em 2.2em 1.5em;
     font-size: 1em;
@@ -701,6 +713,14 @@ code, pre {
 // Conclusion block
 .conclusion-block {
     position: relative;
+
+    p {
+        line-height: inherit;
+    }
+
+    p:last-child {
+        margin-bottom: 0;
+    }
     margin: 2.5rem 0;
     padding: 1.5em 2.2em;
     font-style: italic;
