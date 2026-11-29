@@ -6561,12 +6561,32 @@ __metadata:
   languageName: node
   linkType: hard
 
-"marked@npm:^0.3.19, marked@npm:^0.3.5":
+"marked-smartypants@npm:^1.1.12":
+  version: 1.1.12
+  resolution: "marked-smartypants@npm:1.1.12"
+  dependencies:
+    smartypants: "npm:^0.2.2"
+  peerDependencies:
+    marked: ">=4 <19"
+  checksum: 10c0/43405274634707a497111cdb49e63fc2addce673984a531f310a60d753e910354a03f0406a3316931aeadaa2f41a522fdeffc315edf2f7e781c1c4bb1fe4cd76
+  languageName: node
+  linkType: hard
+
+"marked@npm:^0.3.5":
   version: 0.3.19
   resolution: "marked@npm:0.3.19"
   bin:
     marked: ./bin/marked
   checksum: 10c0/ee5e268716de56a7543c245268d72e5eb1a66f67022e0392cab9744b3b38768d1db289c173679ff696cdbf1bcd82ff10520cae2296f3293989e07a17f9218705
+  languageName: node
+  linkType: hard
+
+"marked@npm:^18":
+  version: 18.3.0
+  resolution: "marked@npm:18.3.0"
+  bin:
+    marked: bin/marked.js
+  checksum: 10c0/397a926e5ae58b66e1daf0edecdf7d7408889b782d79117a51cf59f36c01870a7b8b9734ff8eb6466ea05022b3e8acc767b4ec9c9be593098ecc415e57145e24
   languageName: node
   linkType: hard
 
@@ -6847,7 +6867,8 @@ __metadata:
     gulp-terser: "npm:^2.0.1"
     jquery: "npm:^4.0.0"
     js-yaml: "npm:^5.5.0"
-    marked: "npm:^0.3.19"
+    marked: "npm:^18"
+    marked-smartypants: "npm:^1.1.12"
     motion-ui: "npm:^2.0.8"
     panini: "npm:^1.7.2"
     postcss: "npm:^8.4.28"
@@ -8826,6 +8847,16 @@ __metadata:
   version: 5.1.0
   resolution: "slash@npm:5.1.0"
   checksum: 10c0/eb48b815caf0bdc390d0519d41b9e0556a14380f6799c72ba35caf03544d501d18befdeeef074bc9c052acf69654bc9e0d79d7f1de0866284137a40805299eb3
+  languageName: node
+  linkType: hard
+
+"smartypants@npm:^0.2.2":
+  version: 0.2.2
+  resolution: "smartypants@npm:0.2.2"
+  bin:
+    smartypants: bin/smartypants.js
+    smartypantsu: bin/smartypantsu.js
+  checksum: 10c0/29b46df6acaed9ad6271624e26e055d6360c9da7f79433b7a83ebd40b50bd6b554d8f3793932f42be07e5badce889f547c89378fda77cb1f935b09a902c4527b
   languageName: node
   linkType: hard
 

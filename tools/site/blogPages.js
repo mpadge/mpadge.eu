@@ -3,7 +3,8 @@ import through2            from 'through2';
 import path                from 'path';
 import fs                  from 'fs';
 import * as yaml           from 'js-yaml';
-import marked              from 'marked';
+import { Marked }          from 'marked';
+import { markedSmartypants } from 'marked-smartypants';
 import gulp                from 'gulp';
 import { pickOgImage }     from './ogImage.js';
 import { INFO_CORNER_SVG,
@@ -13,8 +14,12 @@ import { INFO_CORNER_SVG,
          DIVIDER_HTML,
          PROGRESS_DIAMOND_SVG } from './blogPageDecorations.js';
 
+// Quotes, dashes and ellipses, but leave double backticks alone
+const SMARTYPANTS = { config: 'qDe' };
+
 export function blogPages(PATHS) {
-  marked.setOptions({ smartypants: true });
+  // Default renderer, for footnotes and link summaries
+  const plainMarked = new Marked(markedSmartypants(SMARTYPANTS));
 
   // Build slug → created map from blog.yml
   function loadDateMap() {
@@ -59,7 +64,7 @@ export function blogPages(PATHS) {
 
     const sidenotesHtml = referenceOrder.map((label, i) => {
       const num = i + 1;
-      const defHtml = marked(definitions[label].replace(/\n/g, '  \n')).trim().replace(/^<p>/, '').replace(/<\/p>$/, '');
+      const defHtml = plainMarked.parse(definitions[label].replace(/\n/g, '  \n')).trim().replace(/^<p>/, '').replace(/<\/p>$/, '');
       return `<div class="sidenote" id="sn-${num}"><span class="sidenote-num">${num}.</span> ${defHtml}</div>`;
     }).join('\n');
 
@@ -87,76 +92,109 @@ export function blogPages(PATHS) {
 
     const headings = [];
     let nextDropcap = false;
-    const renderer = new marked.Renderer();
-
-    renderer.html = function(html) {
-      // marked 0.3 treats <details>...</details> as one raw block, so markdown
-      // inside is not parsed. Use comment markers instead:
-      //   <!-- details-open: Summary text -->  ...markdown...  <!-- details-close -->
-      const dOpen = html.match(/^\s*<!--\s*details-open:\s*([\s\S]*?)\s*-->\s*$/);
-      if (dOpen) return `<details>\n<summary>${dOpen[1]}</summary>\n`;
-      if (/^\s*<!--\s*details-close\s*-->\s*$/.test(html)) return '</details>\n';
-      if (html.includes('use-dropcap')) {
-        nextDropcap = true;
-        return '';
-      }
-      if (html.includes('info-block')) {
-        const titleRe = /^(<div[^>]*class="info-block"[^>]*>)\s*<strong>([\s\S]*?)<\/strong>(?:<br>)?\s*/;
-        const titleMatch = html.match(titleRe);
-        const withTitle = titleMatch
-          ? titleMatch[1] + `<p class="info-block-title">${titleMatch[2]}</p>` + html.slice(titleMatch[0].length)
-          : html;
-        return withTitle.replace(/(<div[^>]*class="info-block"[^>]*>)/, '$1' + INFO_CORNER_SVG);
-      }
-      if (html.includes('summary-block')) {
-        return html.replace(/(<div[^>]*class="summary-block"[^>]*>)/, '$1' + SUMMARY_FRAME_SVG);
-      }
-      if (html.includes('conclusion-block')) {
-        return html.replace(/(<div[^>]*class="conclusion-block"[^>]*>)/, '$1' + CONCLUSION_FRAME_SVG);
-      }
-      return html;
-    };
-
-    renderer.paragraph = function(text) {
-      if (text.trim() === '&ast;' || text.trim() === '*') {
-        return ASTERISM_HTML;
-      }
-      if (nextDropcap) {
-        nextDropcap = false;
-        const letter = text.charAt(0);
-        const upper = letter.toUpperCase();
-        if (/[A-Z]/.test(upper)) {
-          return `<p><span class="dropcap dropcap-${upper}">${letter}</span>${text.slice(1)}</p>\n`;
+    let skipDivClose = false;
+    let nextInfoTitle = false;
+    const marked = new Marked(markedSmartypants(SMARTYPANTS));
+    marked.use({ renderer: {
+      html({ text: html, block }) {
+        // Markdown inside <details> is only parsed when separated from the tags by
+        // blank lines. Comment markers can be used instead:
+        //   <!-- details-open: Summary text -->  ...markdown...  <!-- details-close -->
+        const dOpen = html.match(/^\s*<!--\s*details-open:\s*([\s\S]*?)\s*-->\s*$/);
+        if (dOpen) return `<details>\n<summary>${dOpen[1]}</summary>\n`;
+        if (/^\s*<!--\s*details-close\s*-->\s*$/.test(html)) return '</details>\n';
+        if (block && /^\s*<br\s*\/?>\s*$/.test(html)) return `<p>${html.trim()}</p>\n`;
+        if (html.includes('use-dropcap')) {
+          // The marker div is dropped, including a closing tag which follows a
+          // blank line and so arrives separately
+          nextDropcap = true;
+          const marker = /<div[^>]*class="use-dropcap"[^>]*>(\s*<\/div>)?/;
+          skipDivClose = !html.match(marker)?.[1];
+          const rest = html.replace(marker, '').trim();
+          return rest ? `<p>${rest}</p>\n` : '';
         }
-      }
-      return `<p>${text}</p>\n`;
-    };
+        if (skipDivClose && /^\s*<\/div>\s*$/.test(html)) {
+          skipDivClose = false;
+          return '';
+        }
+        if (html.includes('info-block')) {
+          const titleRe = /^(<div[^>]*class="info-block"[^>]*>)\s*<strong>([\s\S]*?)<\/strong>(?:<br>)?\s*/;
+          const titleMatch = html.match(titleRe);
+          // A markdown title follows as a separate paragraph
+          nextInfoTitle = !titleMatch && /class="info-block"[^>]*>\s*$/.test(html);
+          const withTitle = titleMatch
+            ? titleMatch[1] + `<p class="info-block-title">${titleMatch[2]}</p>` + html.slice(titleMatch[0].length)
+            : html;
+          return withTitle.replace(/(<div[^>]*class="info-block"[^>]*>)/, '$1' + INFO_CORNER_SVG);
+        }
+        if (html.includes('summary-block')) {
+          return html.replace(/(<div[^>]*class="summary-block"[^>]*>)/, '$1' + SUMMARY_FRAME_SVG);
+        }
+        if (html.includes('conclusion-block')) {
+          return html.replace(/(<div[^>]*class="conclusion-block"[^>]*>)/, '$1' + CONCLUSION_FRAME_SVG);
+        }
+        return html;
+      },
 
-    renderer.heading = function(text, level) {
-      const id = slugify(text);
-      headings.push({ id, text, level });
-      return `<section id="${id}" data-magellan-target="${id}"><h${level}>${text}</h${level}></section>\n`;
-    };
+      paragraph({ tokens }) {
+        const text = this.parser.parseInline(tokens);
+        if (text.trim() === '&ast;' || text.trim() === '*') {
+          return ASTERISM_HTML;
+        }
+        if (nextInfoTitle) {
+          nextInfoTitle = false;
+          const title = text.match(/^<strong>((?:(?!<\/strong>)[\s\S])*)<\/strong>$/);
+          if (title) return `<p class="info-block-title">${title[1]}</p>\n`;
+        }
+        if (nextDropcap) {
+          nextDropcap = false;
+          const letter = text.charAt(0);
+          const upper = letter.toUpperCase();
+          if (/[A-Z]/.test(upper)) {
+            // Smartypants runs on the final HTML, where an apostrophe after the
+            // closing span would be taken as an opening quote
+            const rest = text.slice(1).replace(/^(&#39;|')/, '&#8217;');
+            return `<p><span class="dropcap dropcap-${upper}">${letter}</span>${rest}</p>\n`;
+          }
+        }
+        return `<p>${text}</p>\n`;
+      },
 
-    renderer.hr = function() { return DIVIDER_HTML; };
+      heading({ tokens, depth: level }) {
+        const text = this.parser.parseInline(tokens);
+        const id = slugify(text);
+        headings.push({ id, text, level });
+        return `<section id="${id}" data-magellan-target="${id}"><h${level}>${text}</h${level}></section>\n`;
+      },
 
-    renderer.link = function(href, title, text) {
-      const external = /^https?:\/\//.test(href);
-      const target = external ? ' target="_blank" rel="noopener noreferrer"' : '';
-      const raw = (linkSummaries[href] || title || '').trim();
-      if (raw) {
-        const html = marked(raw.replace(/\n/g, '  \n')).trim().replace(/^<p>/, '').replace(/<\/p>$/, '');
-        const attrVal = html
-          .replace(/&/g, '&amp;')
-          .replace(/"/g, '&quot;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;');
-        return `<a href="${href}"${target} data-summary="${attrVal}" class="has-popover">${text}</a>`;
-      }
-      return `<a href="${href}"${target}>${text}</a>`;
-    };
+      hr() { return DIVIDER_HTML; },
 
-    const rawHtml = marked(content, { renderer }).replace(/\{\{/g, '\\{{');
+      // Inline styles, because the stylesheet overrides the `align` attribute
+      tablecell({ tokens, header, align }) {
+        const tag = header ? 'th' : 'td';
+        const style = align ? ` style="text-align:${align}"` : '';
+        return `<${tag}${style}>${this.parser.parseInline(tokens)}</${tag}>\n`;
+      },
+
+      link({ href, title, tokens }) {
+        const text = this.parser.parseInline(tokens);
+        const external = /^https?:\/\//.test(href);
+        const target = external ? ' target="_blank" rel="noopener noreferrer"' : '';
+        const raw = (linkSummaries[href] || title || '').trim();
+        if (raw) {
+          const html = plainMarked.parse(raw.replace(/\n/g, '  \n')).trim().replace(/^<p>/, '').replace(/<\/p>$/, '');
+          const attrVal = html
+            .replace(/&/g, '&amp;')
+            .replace(/"/g, '&quot;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+          return `<a href="${href}"${target} data-summary="${attrVal}" class="has-popover">${text}</a>`;
+        }
+        return `<a href="${href}"${target}>${text}</a>`;
+      },
+    } });
+
+    const rawHtml = marked.parse(content).replace(/\{\{/g, '\\{{');
     const dateLine = [
       dateStr,
       updatedStr ? `<span class="blog-updated">&#x27F6; ${updatedStr} (updated)</span>` : ''

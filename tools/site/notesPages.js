@@ -6,12 +6,21 @@ import through2 from 'through2';
 import path    from 'path';
 import fs      from 'fs';
 import * as yaml from 'js-yaml';
-import marked  from 'marked';
+import { Marked } from 'marked';
+import { markedSmartypants } from 'marked-smartypants';
 import gulp    from 'gulp';
 import { pickOgImage } from './ogImage.js';
 
 const SITE = 'https://mpadge.eu';
 const NOTES_DIR = 'src/pages/notes';
+// Quotes, dashes and ellipses, but leave double backticks alone
+const marked = new Marked(markedSmartypants({ config: 'qDe' }));
+marked.use({ renderer: {
+  heading({ tokens, depth, text: raw }) {
+    const id = raw.toLowerCase().replace(/[^\w]+/g, '-');
+    return `<h${depth} id="${id}">${this.parser.parseInline(tokens)}</h${depth}>\n`;
+  },
+} });
 
 export function parseNote(file, raw) {
   const m = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
@@ -95,7 +104,7 @@ function processFootnotes(md) {
   });
   const items = order.map((label, i) => {
     const num = i + 1;
-    const body = marked(defs[label]).trim().replace(/^<p>/, '').replace(/<\/p>$/, '');
+    const body = marked.parse(defs[label]).trim().replace(/^<p>/, '').replace(/<\/p>$/, '');
     return `<li id="fn-${num}">${body} <a href="#fnref-${num}" class="footnote-back">&#8617;</a></li>`;
   });
   const html = items.length ? `<hr>\n<ol class="footnotes">\n${items.join('\n')}\n</ol>\n` : '';
@@ -104,7 +113,7 @@ function processFootnotes(md) {
 
 function notePage(n, atprotoUri) {
   const fn = processFootnotes(n.body);
-  const html = marked(fn.content) + fn.html;
+  const html = marked.parse(fn.content) + fn.html;
   return frontMatter(n.title, n.description, `${SITE}/notes/${n.slug}.html`, atprotoUri, pickOgImage(n.body)) +
     WRAP_OPEN +
     `<p><a href="{{root}}notes">&larr; notes</a></p>\n<h1>${esc(n.title)}</h1>\n` +
