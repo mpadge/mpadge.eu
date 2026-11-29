@@ -6561,7 +6561,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"marked@npm:^0.3.5":
+"marked@npm:^0.3.19, marked@npm:^0.3.5":
   version: 0.3.19
   resolution: "marked@npm:0.3.19"
   bin:
@@ -6847,6 +6847,7 @@ __metadata:
     gulp-terser: "npm:^2.0.1"
     jquery: "npm:^4.0.0"
     js-yaml: "npm:^5.5.0"
+    marked: "npm:^0.3.19"
     motion-ui: "npm:^2.0.8"
     panini: "npm:^1.7.2"
     postcss: "npm:^8.4.28"
