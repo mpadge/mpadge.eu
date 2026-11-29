@@ -17,10 +17,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: lts/*
-          cache: yarn
+
+      # Node 25+ no longer bundles Corepack, which provides the Yarn version
+      # set in the "packageManager" field of package.json
+      - run: npm install -g corepack && corepack enable
 
       - run: sudo apt-get install -y tidy
 
-      - run: yarn install --frozen-lockfile
+      - run: yarn install --immutable
 
       - run: make test
