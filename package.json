@@ -68,5 +68,6 @@
   "browserslist": [
     "last 2 versions",
     "> 1%"
-  ]
+  ],
+  "packageManager": "yarn@4.19.0"
 }
