@@ -27,51 +27,6 @@ Signal: [mpadge.93](https://signal.me/#eu/K75l3C4btAe5vWzLXE_pm3fK028dsRwfMpze3V
 
 ---
 
-<section id="work-with-me" data-magellan-target="work-with-me">
-
-# Work with me
-
-I am available for hire. I have a PhD and years of experience developing
-software, designing and leading academic research projects, and teaching.
-I speak English (natively) and German (fluently). You can reach me publicly via
-the [Mastodon link above](https://nerdculture.de/@mpadge), or
-via email at `mark.padgham<at>email<dot>com`.
-
-## Software development
-
-I have been a professional software developer for over 15 years, primarily in
-C++, R, JavaScript, and Rust. I know good code when I see it, and can use my
-experience and abilities to guide generative AI tools in powerful and efficient
-ways.
-
-## Process automation
-
-I developed most of the tools for [rOpenSci](https://ropensci.org)'s automated
-peer-review system, notably including automated analyses of the structure and
-function of all software submitted for peer-review. I have a deep understanding
-of where and how automation can best be directed, and use that understanding to
-appreciate how best to guide non-determinstic processes of AI-based automation.
-
-## Urban analyses
-
-The entire [Urban Analyst platform](https://urbananalyst.city) is powered by my
-open-source software. The heart of that are my own highly efficient
-[dodgr](https://urbananalyst.github.io/dodgr) and
-[m4ra](https://urbananalyst.github.io/m4ra) routing engines. These engines, and
-any of the kinds of outputs displayed on [Urban
-Analyst](https://urbananalyst.city), can be adapted for any urban analytical
-needs.
-
-## Teaching
-
-I have professional educational qualifications, and years of experience
-teaching software development and geographical analyses across ranges of
-abilities up to experienced post-graduate students.
-
-</section>
-
----
-
 <section id="about-this-site" data-magellan-target="about-this-site">
 
 # About this site and AI usage
