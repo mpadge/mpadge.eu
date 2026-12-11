@@ -19,7 +19,7 @@ that, as you can read about in [my blog pages]({{root}}/blog).
 
 ## Contact
 
-Email: mark.padgham\<at\>email.com
+Email: mark\<at\>mpadge.eu
 
 Signal: [mpadge.93](https://signal.me/#eu/K75l3C4btAe5vWzLXE_pm3fK028dsRwfMpze3V0ObD5Lr8xIWs5Ld74YwWACUjxM)
 

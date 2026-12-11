@@ -28,7 +28,7 @@ so you'll be safe there too.
 
 The controller responsible for this site in the sense of Art. 4 (7) GDPR is
 Mark Padgham, [ADDRESS: not currently available],
-email: `mark.padgham<at>email.com`. Full details are given in the
+email: `mark<at>mpadge.eu`. Full details are given in the
 [Impressum](/impressum/).
 
 yep more

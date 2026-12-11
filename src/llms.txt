@@ -4,6 +4,8 @@
 
 All software is open-source. Code is hosted on GitHub, Codeberg, Codefloe, SourceHut and tangled (all as `mpadge`). Mastodon: https://nerdculture.de/@mpadge
 
+Contact: mark at mpadge.eu (written "mark<at>mpadge.eu" on the site to deter spam harvesters).
+
 ## Main pages
 
 - [About](https://mpadge.eu/about/): Background, availability for hire, and about this site
