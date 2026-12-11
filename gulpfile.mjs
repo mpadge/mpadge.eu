@@ -301,6 +301,7 @@ function reload(done) {
 function watch() {
   gulp.watch(PATHS.assets, copy);
   gulp.watch('src/pages/**/*.html').on('all', gulp.series(pages, browser.reload));
+  gulp.watch('src/pages/{about,privacy,impressum}/*.md').on('all', gulp.series(resetPages, pages, browser.reload));
   gulp.watch('src/pages/blog/*.md').on('all', gulp.series(blogPages, browser.reload));
   // Notes also feed the home page via src/data/notesshort.yml and the notes index
   // via src/data/notes.yml, so regenerate them,
