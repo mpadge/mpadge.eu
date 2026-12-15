@@ -2,9 +2,7 @@
 
 ## Responsible for this site (§ 5 DDG, § 18 (2) MStV)
 
-**Dr Mark Padgham**
-Hafenweg 16
-48155 Münster, Germany
+**Dr Mark Padgham**<br>Hafenweg 16<br>48155 Münster, Germany
 
 ## Contact
 
@@ -31,6 +29,6 @@ See the [privacy statement]({{root}}privacy).
 
 ## Impressum (deutsch)
 
-**Angaben gemäß § 5 DDG und Verantwortlicher gemäß § 18 Abs. 2 MStV:**
-Dr. Mark Padgham, Anschrift wie oben. Kontakt per E-Mail, Signal oder Mastodon
-wie oben. Für Inhalte externer Links bin ich nicht verantwortlich.
+**Angaben gemäß § 5 DDG und Verantwortlicher gemäß § 18 Abs. 2 MStV:**<br>
+Dr. Mark Padgham,<br>Anschrift wie oben.<br>Kontakt per E-Mail, Signal oder Bluesky
+wie oben.<br>Für Inhalte externer Links bin ich nicht verantwortlich.
