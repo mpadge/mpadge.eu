@@ -27,11 +27,8 @@ so you'll be safe there too.
 ## controller
 
 The controller responsible for this site in the sense of Art. 4 (7) GDPR is
-Mark Padgham, [ADDRESS: not currently available],
-email: `mark<at>mpadge.eu`. Full details are given in the
-[Impressum](/impressum/).
-
-yep more
+Dr Mark Padgham, postal address as given in the
+[Impressum](/impressum/), email: `mark<at>mpadge.eu`.
 
 ## hosting
 
